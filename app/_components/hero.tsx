@@ -22,7 +22,9 @@ export function Hero() {
       <div className="container mx-auto pt-16 pb-16 md:p-0 px-4 relative">
         <article className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-10">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-10"
+             data-aos="fade-down"
+            >
               Seu pet merece cuidado, carinho e atenção especial.
             </h1>
 

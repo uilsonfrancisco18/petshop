@@ -1,56 +1,43 @@
 "use client";
 
-import {
-  Scissors,
-  Syringe,
-  CarTaxiFront,
-  Hotel,
-  Clock,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { WhatsappLogo } from "@phosphor-icons/react";
 import useEmblaCarousel from "embla-carousel-react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const services = [
+const testimonials = [
   {
-    title: "Banho & Tosa",
-    description: "Banho completo para deixar seu pet limpo e cheiroso.",
-    price: "R$ 50,00",
-    duration: "40 min",
-    linkText: "Olá, gostaria de agendar um banho para meu pet.",
-    icon: <Scissors />,
+    content:
+      "Excelente atendimento! Meu cachorro voltou super cheiroso e feliz. Recomendo demais.",
+    author: "Carlos Silva",
+    role: "Tutor de Luna (Golden Retriever)",
+    image: "/imagens/tutor1.png",
   },
   {
-    title: "Vacinação",
-    description: "Mantenha a vacinação do seu pet em dia.",
-    price: "R$ 90,00",
-    duration: "20 min",
-    linkText: "Olá, gostaria de agendar uma vacinação para meu pet.",
-    icon: <Syringe />,
+    content:
+      "A equipe foi muito cuidadosa com a minha gatinha. Atendimento rápido e profissional.",
+    author: "Mariana Souza",
+    role: "Tutora de Mia (Siamês)",
+    image: "/imagens/tutor1.png",
   },
   {
-    title: "Transporte",
-    description: "Levamos e buscamos seu pet com segurança.",
-    price: "R$ 30,00",
-    duration: "Sob consulta",
-    linkText: "Olá, gostaria de agendar um transporte para meu pet.",
-    icon: <CarTaxiFront />,
+    content:
+      "Usei o serviço de hospedagem e fiquei tranquila durante toda a viagem. Atendimento nota 10!",
+    author: "Fernanda Lima",
+    role: "Tutora de Lula (Bulldog Francês)",
+    image: "/imagens/tutor1.png",
   },
   {
-    title: "Hospedagem",
-    description: "Conforto e cuidado para seu pet.",
-    price: "R$ 150,00 / dia",
-    duration: "24 horas",
-    linkText: "Olá, gostaria de agendar uma hospedagem para meu pet.",
-    icon: <Hotel />,
+    content:
+      "O transporte facilitou muito minha rotina. Serviço seguro e pontual.",
+    author: "João Pedro",
+    role: "Tutor de Max (Pinscher)",
+    image: "/imagens/tutor1.png",
   },
 ];
 
 export function Testimonials() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
-    
   });
 
   function scrollPrev() {
@@ -64,47 +51,32 @@ export function Testimonials() {
   return (
     <section className="bg-[#FFD449] py-16">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12">Depoimentos dos nosso Clientes</h2>
+        <h2 className="text-4xl font-bold text-center mb-12"
+         data-aos="fade-down"
+        >
+          Depoimentos dos nossos Clientes
+        </h2>
 
-        <div className="relative max-w-4xl mx-alto">
+        <div className="relative max-w-4xl mx-auto">
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
-              {services.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex-[0_0_100%] min-w-0 md:flex-[0_0_calc(100%/3)] px-2"
-                >
-                  <article className="bg-[#1e293b] text-white rounded-2xl p-6 space-y-4 h-full flex flex-col">
-                    <div className="flex items-start gap-4">
-                      <span className="text-3xl mt-1">{item.icon}</span>
+              {testimonials.map((item, index) => (
+                <div key={index} className="flex-[0_0_100%] min-w-0 px-3">
+                  <article className="bg-[#1e293b] text-white rounded-2xl p-6 space-y-6 h-full flex flex-col items-center text-center">
+                    <Image
+                      src={item.image}
+                      alt={item.author}
+                      width={80}
+                      height={80}
+                      className="w-20 h-20 rounded-full object-cover"
+                    />
 
-                      <div>
-                        <h3 className="text-xl font-bold">{item.title}</h3>
-                        <p className="text-sm text-gray-300">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
+                    <p className="text-lg italic">“{item.content}”</p>
 
                     <div>
-                      <p className="font-semibold">{item.price}</p>
-
-                      <div className="flex items-center gap-1 text-sm text-gray-400">
-                        <Clock size={16} />
-                        <span>{item.duration}</span>
-                      </div>
+                      <h3 className="font-bold text-xl">{item.author}</h3>
+                      <p className="text-sm text-gray-300">{item.role}</p>
                     </div>
-
-                    <a
-                      href={`https://wa.me/5500000000000?text=${encodeURIComponent(
-                        item.linkText
-                      )}`}
-                      target="_blank"
-                      className="bg-green-500 hover:bg-green-600 rounded-xl px-4 py-2 flex items-center justify-center gap-2"
-                    >
-                      <WhatsappLogo size={20} />
-                      Agendar
-                    </a>
                   </article>
                 </div>
               ))}
