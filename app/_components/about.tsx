@@ -9,8 +9,11 @@ import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 export function About() {
     return (
         <section className="bg-[#FDF6ec] py-16 ">
-            <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="relative">
+            <div className="container px-4 mx-auto ">
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                     
+                      <div className="relative">
 
               
                 <div className="relative w-full h-[400px] rounded-3xl overflow-hidden">
@@ -35,7 +38,7 @@ export function About() {
                  </div>
 
                </div> 
-               <div className="space-y-6">
+               <div className="space-y-6 mt-10">
                 <h2 className="text-4x1 font-bold">SOBRE</h2>
               
                <p> ipsum dolor sit amet consectetur adipisicing elit. Eos ipsum cup  e aperiam? Placeat, saepe</p>
@@ -75,6 +78,9 @@ export function About() {
                </div>
               
             </div>
+                    
+         </div>
+             
         </section>
 
     )
